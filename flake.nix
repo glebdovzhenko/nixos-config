@@ -8,16 +8,25 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     dotfiles.url = "github:glebdovzhenko/dotfiles/nixos";
+    happ-nixos = {
+      url = "github:MrShitFox/happ-nixos";
+      flake = false;
+    };
   };
 
   outputs =
-    { nixpkgs, home-manager, dotfiles, ... }:
+    { nixpkgs, home-manager, dotfiles, happ-nixos, ... }:
     {
       nixosConfigurations.nixos = nixpkgs.lib.nixosSystem
         {
           system = "x86_64-linux";
           modules = [
+            # importing configuration.nix
             ./configuration.nix
+            # adding happ vpn
+            "${happ-nixos}/happ-module.nix"
+            { services.happ.enable = true; }
+            # setting up home manager
             home-manager.nixosModules.home-manager
             {
               home-manager.useGlobalPkgs = true;
@@ -66,17 +75,6 @@
                   enable = true;
                   withPython3 = true;
                   withRuby = false;
-                  #extraPackages = with pkgs; [
-                  #  ripgrep
-                  #  fd
-                  #  tree-sitter
-                  #  clang-tools
-                  #  nixd
-                  #  nixpkgs-fmt
-                  #  lua-language-server
-                  #  gopls
-                  #  pyright
-                  #];
                   viAlias = true;
                   vimAlias = true;
                   vimdiffAlias = true;

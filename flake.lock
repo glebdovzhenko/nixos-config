@@ -16,6 +16,22 @@
         "type": "github"
       }
     },
+    "happ-nixos": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1788995438,
+        "narHash": "sha256-DrYqbY4h0ftmWbiC2uouXcpN18D61WAp4K2cPSmgxhs=",
+        "owner": "MrShitFox",
+        "repo": "happ-nixos",
+        "rev": "e9a06becb9c7e34fdde6f982db22786d177afe8f",
+        "type": "github"
+      },
+      "original": {
+        "owner": "MrShitFox",
+        "repo": "happ-nixos",
+        "type": "github"
+      }
+    },
     "home-manager": {
       "inputs": {
         "nixpkgs": [
@@ -56,6 +72,7 @@
     "root": {
       "inputs": {
         "dotfiles": "dotfiles",
+        "happ-nixos": "happ-nixos",
         "home-manager": "home-manager",
         "nixpkgs": "nixpkgs"
       }
