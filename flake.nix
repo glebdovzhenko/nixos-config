@@ -12,10 +12,14 @@
       url = "github:MrShitFox/happ-nixos";
       flake = false;
     };
+    nix-index-db = {
+      url = "github:nix-community/nix-index-database";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =
-    { nixpkgs, home-manager, dotfiles, happ-nixos, ... }:
+    { nixpkgs, home-manager, dotfiles, happ-nixos, nix-index-db, ... }:
     {
       nixosConfigurations.nixos = nixpkgs.lib.nixosSystem
         {
@@ -26,6 +30,8 @@
             # adding happ vpn
             "${happ-nixos}/happ-module.nix"
             { services.happ.enable = true; }
+            # adding nix-index
+            nix-index-db.nixosModules.default
             # setting up home manager
             home-manager.nixosModules.home-manager
             {
@@ -47,6 +53,12 @@
                   tmux = {
                     target = ".config/tmux";
                     source = "${dotfiles.outPath}/tmux";
+                    recursive = true;
+                    force = true;
+                  };
+                  ghostty = {
+                    target = ".config/ghostty";
+                    source = "${dotfiles.outPath}/ghostty";
                     recursive = true;
                     force = true;
                   };
