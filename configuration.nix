@@ -190,6 +190,7 @@
     rustup
     nixd
     nixfmt
+    rom
     bat
     glow
     texliveFull
