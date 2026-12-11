@@ -2,11 +2,11 @@
   "nodes": {
     "dotfiles": {
       "locked": {
-        "lastModified": 1796198878,
-        "narHash": "sha256-3VdD1xQRUlfTEnWUHfmaVFb30wD4ZXt7D8D87h3GLzg=",
+        "lastModified": 1796998653,
+        "narHash": "sha256-bFLg3ewOZKfdrg7AU62VOXLL/8UthzmPk+lPxcCFiz4=",
         "owner": "glebdovzhenko",
         "repo": "dotfiles",
-        "rev": "148357f233acabe80ac151d5a6cad6c1eed4a440",
+        "rev": "edf93228c9bf0ded3c79727a679b6509e2d6b3ac",
         "type": "github"
       },
       "original": {
