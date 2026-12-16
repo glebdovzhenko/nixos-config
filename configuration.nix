@@ -18,6 +18,7 @@
 
   networking.hostName = "nixos"; # Define your hostname.
   networking.networkmanager.enable = true;
+  networking.firewall.trustedInterfaces = [ "docker0" ];
 
   time.timeZone = "Asia/Novosibirsk";
 
@@ -184,6 +185,9 @@
     docker
     docker-compose
     lazydocker
+    podman-compose
+    dive
+    podman-tui
     nixpkgs-fmt
     wl-clipboard
     libreoffice
@@ -207,7 +211,11 @@
   environment.shellAliases = {
     ns = "nix-search-tv print | fzf --preview 'nix-search-tv preview {}' --scheme history";
   };
+
+  virtualisation.containers.enable = true;
   virtualisation.docker.enable = true;
+  virtualisation.podman.enable = true;
+  virtualisation.podman.defaultNetwork.settings.dns_enabled = true;
 
   programs.firefox.enable = true;
 
